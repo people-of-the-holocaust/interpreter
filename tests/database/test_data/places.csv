@@ -1,0 +1,15 @@
+lid,name,type,subtype,current_country,latitude,longitude,location_accuracy
+3,Ahrensbök-Holstendorf,Early Concentration Camp,\N,Germany,54.0167,10.5833,Exact
+182,Eutin,Early Concentration Camp,\N,Germany,54.1333,10.6167,Exact
+479,Moringen-Solling,Early Concentration Camp,\N,Germany,52.6000,11.7500,Exact
+547,Oranienburg,Early Concentration Camp,\N,Germany,52.7500,13.2333,Exact
+555,Papenburg (Elmsland),Early Concentration Camp,\N,Germany,53.0667,7.4000,Exact
+1298,Głębokie,Ghetto,\N,Belarus,55.1333,27.6833,Exact
+1335,Hermanowicze,Ghetto,\N,Belarus,55.4000,27.8000,Exact
+1638,Minsk,Ghetto,\N,Belarus,53.9000,27.5667,Exact
+2004,Szarkowszczyzna,Ghetto,\N,Belarus,55.3667,27.4667,Exact
+2471,Grez-en-Bouère,Internment Camp,\N,France,47.9563,0.5226,Exact
+2634,Montreuil-Bellay,Internment Camp,\N,France,47.1314,0.1561,Exact
+2635,Montsûrs,Internment Camp,\N,France,48.1346,0.5561,Exact
+3050,FLÜCHTLINGSLAGER (FL) TSCHIR,Prisoner of War Special Camps,KGL (Kriegsgefangenenlager),Russia,48.4900,43.1700,Exact
+3132,HAUPTFLÜCHTLINGSLAGER (HFL) BELAJA KALITWA,Prisoner of War Special Camps,KGL (Kriegsgefangenenlager),Russia,48.1750,40.7380,Exact
