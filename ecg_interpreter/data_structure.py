@@ -64,14 +64,12 @@ class Encyclopedia:
 #Page class (Used in Encyclopedia)
 class Volume:
     volumeNumber = None
-    volumeURL = None
     #List of articles in the Volume. Always will be Articles class
     articlesList = None
 
     #Constructor for Volume
-    def __init__(self, volNum, volURL):
+    def __init__(self, volNum):
         self.volumeNumber = volNum
-        self.volumeURL = volURL
         self.articlesList = []
 
     #Function to add article to articlesList
@@ -79,11 +77,6 @@ class Volume:
         self.articlesList.append(newArticle)
 
     #Function for returning list of People objects under a Page.
-    def getActions (self):
-        outputActions = []
-        for article in self.articlesList:
-            outputActions.extend(article.getActions())
-        return outputActions
     
     #Function that inserts a list of this node's Actions into the database.
     #Copy of the function used in Encyclopedia.
@@ -139,13 +132,6 @@ class Article:
     def addParagraph(self, newParagraph):
         self.paragraphList.append(newParagraph)
     
-    #Function for returning list of People objects under a Page.
-    #May need reworking due to returning multiple arrays of People.
-    def getActions (self):
-        outputActions = []
-        for sentences in self.paragraphList:
-            outputActions.extend(sentences.getActions())
-        return outputActions
 
 #Paragraph class (under Article)
 class Paragraph:
@@ -173,14 +159,6 @@ class Paragraph:
         if self.personids == {}:
             self.gatherPersonIds()
         return self.personids
-    
-    #Function for returning list of People objects under a Page.
-    #May need reworking due to returning multiple arrays of People.
-    def getActions (self):
-        outputActions = []
-        for sentences in self.sentsList:
-            outputActions.extend(sentences.getActions())
-        return outputActions
 
 #Sentences class (under Articles)
 class Sentence:
@@ -188,35 +166,10 @@ class Sentence:
     #List of ID numbers for names that appear in the sentence. Always will be numbers.
     pids = None
     #List of persons in a sentence. Always will be filled with Persons Class.
-    actionsList = None
 
     #Constructor for Sentence
     def __init__(self, text, pids):
         self.text = text
         self.pids = pids
-        self.actionsList = []
-    
-    #Function to add action to actionsList
-    def addAction(self, newAction):
-        self.actionsList.append(newAction)
 
-    #Function for returning list of People objects under a Page.
-    #May need reworking due to returning multiple arrays of People.
-    def getActions (self):
-        return self.actionsList
 
-#Action class (under Sentences)
-class Action:
-    personSubjID = None
-    personObjID = None
-    action = None
-    details = None
-    placeID = None
-
-    #Constructor for Action
-    def __init__(self, psid, poid, act, det, lid):
-        self.personSubjID = psid
-        self.personObjID = poid
-        self.action = act
-        self.details = det
-        self.placeID = lid

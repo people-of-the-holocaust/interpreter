@@ -1,6 +1,6 @@
 import requests
 import pandas as pd
-from ecg_interpreter import get_raw_names, create_ppl_table, scrape_vol, get_article_content, is_key, get_person_action, print_ecg
+from ecg_interpreter import get_raw_names, create_ppl_table, scrape_vol, get_article_content, is_key, print_ecg
 from ecg_interpreter import Encyclopedia, Volume, Article, Sentence, Paragraph
 from nltk.tokenize import sent_tokenize, RegexpTokenizer
 from importlib.resources import files
@@ -87,9 +87,9 @@ def main():
                             # CREATE sentence node
                             curr_sent = Sentence(sent, pids)
                             curr_para.addSent(curr_sent)
-                            for pid in pids:
-                                # CREATE action node
-                                curr_sent.addAction(get_person_action(sent, pid, ppl_df, lid))
+                            # for pid in pids:
+                            #     # CREATE action node
+                            #     curr_sent.addAction(get_person_action(sent, pid, ppl_df, lid))
             except:
                 with open("error_log.txt", "a") as f:
                     f.write(f"{doc_num}\n")
