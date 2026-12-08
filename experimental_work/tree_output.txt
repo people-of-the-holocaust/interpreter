@@ -6,15 +6,22 @@ VOLUME 1
 ARTICLE: test : 1
 
 Paragraph: 1
-SENTENCE: PIDs:  1950
+SENTENCE: PIDs:  3496
+SENTENCE: PIDs:  10359 3088 4764
 
-Paragraph: 2Has no key sentences
+Paragraph: 2
+SENTENCE: PIDs:  9110 9821
+SENTENCE: PIDs:  14528 5953
+SENTENCE: PIDs:  5197
+SENTENCE: PIDs:  3496 544
 
 Paragraph: 3Has no key sentences
 
-Paragraph: 4Has no key sentences
+Paragraph: 4
+SENTENCE: PIDs:  10609 661 12711
 
 Paragraph: 5
-SENTENCE: PIDs:  14784
+SENTENCE: PIDs:  16751 7195
 
-Paragraph: 6Has no key sentences
+Paragraph: 6
+SENTENCE: PIDs:  10609

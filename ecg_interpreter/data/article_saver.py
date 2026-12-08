@@ -5,14 +5,11 @@ from nltk.tokenize import sent_tokenize, RegexpTokenizer
 from importlib.resources import files
 import requests
 from bs4 import BeautifulSoup
-from ecg_interpreter import clean_article, get_vol_article_links, scrape_vol, get_article_content
+from ecg_interpreter import clean_article, scrape_vol, get_article_content
 
 
 def main():
-    # LEVEL: ENCYCLOPEDIA
-    #place_csv_path = files("ecg_interpreter").joinpath("data/place_table.csv")
     plc_df = pd.read_csv('place_table.csv')
-    # SET UP URLS
     base_article_url = "https://muse.jhu.edu"
     vol_urls = {
         1: "https://muse.jhu.edu/resource_group/13",
@@ -23,8 +20,6 @@ def main():
     }
  
     session = requests.Session()
-
-    # SET UP error log
     with open("error_log.txt", "w") as f:
         f.write("Exceptions occured while processing the following articles:\n")
 
@@ -50,30 +45,12 @@ def main():
                 # scrape article content
                 place, body = get_article_content((base_article_url + link), session)
                 with open(f"vol{vnum}/{doc_num}.txt", "w", encoding="utf-8") as file:
+                    file.write(re.sub("Project MUSE - ", "", place, flags = re.IGNORECASE) + "\n")
                     file.write(body)
             except:
                 with open("error_log.txt", "a") as f:
                     f.write(f"{doc_num}\n")
                 continue
-        
-        # get all actions for this volume, save into activity_df
-        # vol_actions = curr_vol.getActions()
-        # vol_acts_as_dicts = [vars(act) for act in vol_actions]
-        # activity_df = pd.concat([activity_df, pd.DataFrame(vol_acts_as_dicts)], ignore_index=True)
-        # activity_csv_path = files("ecg_interpreter").joinpath("tables/activity_table.csv")
-        # activity_df.to_csv(activity_csv_path)
-        # get all actions for this volume into the database
-        # curr_vol.insertIntoDatabase()
-        print("Updated activities for volume", vnum)
-
-    # ecg_node.insertIntoDatabase()
-    # export activity_df to csv
-    # activity_csv_path = files("ecg_interpreter").joinpath("tables/activity_table.csv")
-    # activity_df.to_csv(activity_csv_path)
-
-    # final_tree = print_ecg(ecg_node)
-    # with open("tree_output.txt", "w") as f:
-    #     f.write(final_tree)
 
     return 0
 

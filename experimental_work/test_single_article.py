@@ -33,7 +33,7 @@ def main():
     script_dir = Path(__file__).parent.parent
 
     # Build the path relative to the script
-    file_path = script_dir / "ecg_interpreter" / "data" / "vol1" / "1261.txt"
+    file_path = script_dir / "ecg_interpreter" / "data" / "vol3" / "3837.txt"
 
     with file_path.open("r", encoding="utf-8") as file:
         body = file.read()
