@@ -19,7 +19,7 @@ def main():
 
     ecg_node = Encyclopedia()
 
-    curr_vol = Volume(1)
+    curr_vol = Volume(1, "url", "title")
     ecg_node.addVolume(curr_vol)
 
     # get links for content articles
@@ -36,11 +36,15 @@ def main():
     file_path = script_dir / "ecg_interpreter" / "data" / "vol3" / "3837.txt"
 
     with file_path.open("r", encoding="utf-8") as file:
+        first = file.readline()
         body = file.read()
-
+    meta_data = text.split(",")
+    lid = int(meta_data[0])
+    title = meta_data[1]
+    link = meta_data[2]
 
         # CREATE article node
-    curr_article = Article("test", body , 1)
+    curr_article = Article(title, body , 1, link, lid)
     curr_vol.addArticle(curr_article)
     #Paragraph ids are going to be unique through article foreign key and paragraph number within article.
     paraid = 0

@@ -16,7 +16,7 @@ def main():
         2: "https://muse.jhu.edu/resource_group/59",
         3: "https://muse.jhu.edu/resource_group/91",
         4: "https://muse.jhu.edu/resource_group/111",
-        5: "https://muse.jhu.edu/resource_group/209"
+        # 5: "https://muse.jhu.edu/resource_group/209"
     }
  
     session = requests.Session()
@@ -45,10 +45,11 @@ def main():
                 # scrape article content
                 place, body = get_article_content((base_article_url + link), session)
                 with open(f"vol{vnum}/{doc_num}.txt", "w", encoding="utf-8") as file:
-                    file.write(re.sub("Project MUSE - ", "", place, flags = re.IGNORECASE) + "\n")
+                    file.write(f"{lid}," + re.sub("Project MUSE - ", "", place, flags = re.IGNORECASE) + f",{base_article_url}{link}" + "\n")
                     file.write(body)
             except:
                 with open("error_log.txt", "a") as f:
+                    print(f"error processing {doc_num}")
                     f.write(f"{doc_num}\n")
                 continue
 
