@@ -28,7 +28,7 @@ def print_vol(vol_node):
 def print_article(article_node):
     formatted_article = ""
     if article_node:
-        formatted_article += ("\n\nARTICLE: " + str(article_node.title) + " : " + str(article_node.documentNumber))
+        formatted_article += ("\n\nARTICLE: " + str(article_node.title) + " DOCUM: " + str(article_node.documentNumber) + " LID: " + str(article_node.lid))
         if article_node.text is None:
             formatted_article += "Article does not have any text saved.\n"
         if len(article_node.paragraphList) > 0:

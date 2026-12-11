@@ -21,7 +21,7 @@ class Encyclopedia:
         self.volumesList.append(newVol)
     
     #Function that inserts a list of this node's Actions into the database.
-    def insertIntoDatabase(self):
+    #def insertIntoDatabase(self):
 
     
 #Page class (Used in Encyclopedia)
@@ -53,7 +53,7 @@ class Volume:
     
     #Function that inserts a list of this node's Actions into the database.
     #Copy of the function used in Encyclopedia.
-    def insertIntoDatabase(self):
+    #def insertIntoDatabase(self):
  
 
 #Article class (under Volume)

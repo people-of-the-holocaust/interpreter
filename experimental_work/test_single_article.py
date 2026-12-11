@@ -38,7 +38,7 @@ def main():
     with file_path.open("r", encoding="utf-8") as file:
         first = file.readline()
         body = file.read()
-    meta_data = text.split(",")
+    meta_data = first.split(",")
     lid = int(meta_data[0])
     title = meta_data[1]
     link = meta_data[2]
