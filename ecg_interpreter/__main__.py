@@ -1,9 +1,10 @@
 import requests
 import pandas as pd
-from ecg_interpreter import get_raw_names, create_ppl_table, scrape_vol, get_article_content, is_key, get_person_action, print_ecg
-from ecg_interpreter import Encyclopedia, Volume, Article, Sentence
-from nltk.tokenize import sent_tokenize
+from ecg_interpreter import get_raw_names, create_ppl_table, scrape_vol, get_article_content, is_key, print_ecg
+from ecg_interpreter import Encyclopedia, Volume, Article, Sentence, Paragraph
+from nltk.tokenize import sent_tokenize, RegexpTokenizer
 from importlib.resources import files
+from pathlib import Path
 
 def main():
     # LEVEL: ENCYCLOPEDIA
@@ -11,13 +12,26 @@ def main():
     # SET UP URLS
     base_article_url = "https://muse.jhu.edu"
     vol_urls = {
-        1: "https://muse.jhu.edu/resource_group/13",
-        2: "https://muse.jhu.edu/resource_group/59",
-        3: "https://muse.jhu.edu/resource_group/91",
-        4: "https://muse.jhu.edu/resource_group/111"
+        1: {
+            "url": "https://muse.jhu.edu/resource_group/13",
+            "title": "Volume I: Early Camps, Youth Camps, and Concentration Camps and Subcamps under the SS-Business Administration Main Office (WVHA)"
+        }
+        # ,
+        # 2: {
+        #     "url": "https://muse.jhu.edu/resource_group/59",
+        #     "title": "Volume II: Ghettos in German-Occupied Eastern Europe"
+        # },
+        # 3: {
+        #     "url": "https://muse.jhu.edu/resource_group/91",
+        #     "title": "Volume III: Camps and Ghettos under European Regimes Aligned with Nazi Germany"
+        # },
+        # 4: {
+        #     "url": "https://muse.jhu.edu/resource_group/111",
+        #     "title": "Volume IV: Camps and Other Detention Facilities under the German Armed Forces"
+        # }
     }
     # necessary for get_raw_names function
-    # name_index_url = 'https://muse.jhu.edu/ushmm/index/names'
+    name_index_url = 'https://muse.jhu.edu/ushmm/index/names'
 
     # create session to save cookies
     session = requests.Session()
@@ -32,78 +46,60 @@ def main():
 
     # SET UP place_table
     # necessary for scrape_vol function
-    # place_csv_path = files("ecg_interpreter").joinpath("tables/place_table.csv")
-    # plc_df = pd.read_csv(place_csv_path)
-
-    # SET UP activity dataframe
-    # activity_df = pd.DataFrame()
-
-    # SET UP error log
-    with open("error_log.txt", "w") as f:
-        f.write("Exceptions occured while processing the following articles:\n")
+    place_csv_path = files("ecg_interpreter").joinpath("tables/place_table.csv")
+    plc_df = pd.read_csv(place_csv_path)
 
     print("Completed initial set up")
 
-    # CREATE encyclopedia node
     ecg_node = Encyclopedia()
-
-    for vnum, vurl in vol_urls.items():
-        # CREATE volume node
-        curr_vol = Volume(vnum, vurl)
+    paraid = 0
+    for volnum, info in vol_urls.items():
+        curr_vol = Volume(volnum, info["url"], info["title"])
         ecg_node.addVolume(curr_vol)
 
-        # get links for content articles
-        # option 1: scrape volume page, save into df
-        # article_links = scrape_vol(vurl, plc_df, session, vnum)
-        # option 2: load in table with first column as index
-        file_name = "tables/vol" + str(vnum) + "_article_links.csv"
-        article_links_csv_path = files("ecg_interpreter").joinpath(file_name)
-        article_links = pd.read_csv(article_links_csv_path, index_col=0)
+        script_dir = Path(__file__).parent
 
-        for row in article_links.itertuples():
-            lid = row.LID
-            link = row.doc_link
-            # link is formatted as '/document/####'
-            doc_num = int(link.split("/")[-1])
-            try:
-                # scrape article content
-                place, body = get_article_content((base_article_url + link), session)
-                # CREATE article node
-                curr_article = Article(place, body, doc_num)
-                curr_vol.addArticle(curr_article)
+        # Build the path relative to the script
+        file_path = script_dir / "data" / f"vol{volnum}"
 
+        txt_files = [file.name for file in file_path.rglob("*.txt")]
+        for txt in txt_files:
+            print(txt)
+            txt_path = file_path / txt
+            with txt_path.open("r", encoding="utf-8") as file:
+                first = file.readline()
+                body = file.read()
+            meta_data = first.split(",")
+            lid = int(meta_data[0])
+            title = meta_data[1]
+            link = meta_data[2]
+            curr_article = Article(title, body , txt.removesuffix(".txt"), link, lid)
+            print(txt.removesuffix(".txt"))
+            curr_vol.addArticle(curr_article)
+            position = 0
+            for para in RegexpTokenizer(r'[\r\n]+', gaps=True).tokenize(body):
+                paraid += 1
+                position += 1
+                curr_para = Paragraph(para, paraid, position)
+                curr_article.addParagraph(curr_para)
                 # split article body into sentences
-                sentences = sent_tokenize(body)
+                sentences = sent_tokenize(para)
                 for sent in sentences:
                     # check if sent is KEY, get pids from sent
                     pids = is_key(sent, ppl_df)
                     if type(pids) == list and len(pids) > 0:
                         # CREATE sentence node
                         curr_sent = Sentence(sent, pids)
-                        curr_article.addSent(curr_sent)
-                        for pid in pids:
-                            # CREATE action node
-                            curr_sent.addAction(get_person_action(sent, pid, ppl_df, lid))
-            except:
-                with open("error_log.txt", "a") as f:
-                    f.write(f"{doc_num}\n")
-                continue
-        # get all actions for this volume, save into activity_df
-        # vol_actions = curr_vol.getActions()
-        # vol_acts_as_dicts = [vars(act) for act in vol_actions]
-        # activity_df = pd.concat([activity_df, pd.DataFrame(vol_acts_as_dicts)], ignore_index=True)
-        # activity_csv_path = files("ecg_interpreter").joinpath("tables/activity_table.csv")
-        # activity_df.to_csv(activity_csv_path)
-        # get all actions for this volume into the database
-        # curr_vol.insertIntoDatabase()
-        print("Updated activities for volume", vnum)
+                        curr_para.addSent(curr_sent)
 
-    ecg_node.insertIntoDatabase()
-    # export activity_df to csv
-    # activity_csv_path = files("ecg_interpreter").joinpath("tables/activity_table.csv")
-    # activity_df.to_csv(activity_csv_path)
 
-    # final_tree = print_ecg(ecg_node)
-    # with open("tree_output.txt", "w") as f:
-        # f.write(final_tree)
+    ecg_node.insertIntoDatabase(ppl_df, plc_df)
+    final_tree = print_ecg(ecg_node)
+    with open("tree_output.txt", "w") as f:
+        f.write(final_tree)
+
     return 0
+
+
+if __name__ == "__main__":
+    main()
