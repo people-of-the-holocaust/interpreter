@@ -42,15 +42,16 @@ def main():
     lid = int(meta_data[0])
     title = meta_data[1]
     link = meta_data[2]
-
+    paraid = 0
         # CREATE article node
     curr_article = Article(title, body , 1, link, lid)
     curr_vol.addArticle(curr_article)
     #Paragraph ids are going to be unique through article foreign key and paragraph number within article.
-    paraid = 0
+    position = 0
     for para in RegexpTokenizer(r'[\r\n]+', gaps=True).tokenize(body):
         paraid += 1
-        curr_para = Paragraph(para, paraid)
+        position += 1
+        curr_para = Paragraph(para, paraid, position)
         curr_article.addParagraph(curr_para)
         # split article body into sentences
         sentences = sent_tokenize(para)
@@ -76,7 +77,7 @@ def main():
 #     # export activity_df to csv
 #     # activity_csv_path = files("ecg_interpreter").joinpath("tables/activity_table.csv")
 #     # activity_df.to_csv(activity_csv_path)
-
+    ecg_node.insertIntoDatabase(ppl_df, plc_df)
     final_tree = print_ecg(ecg_node)
     with open("tree_output.txt", "w") as f:
         f.write(final_tree)
