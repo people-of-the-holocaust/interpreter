@@ -31,7 +31,7 @@ def main():
         }
     }
     # necessary for get_raw_names function
-    # name_index_url = 'https://muse.jhu.edu/ushmm/index/names'
+    name_index_url = 'https://muse.jhu.edu/ushmm/index/names'
 
     # create session to save cookies
     session = requests.Session()

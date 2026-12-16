@@ -1,0 +1,4 @@
+# Keep LF line endings for files that get loaded into MariaDB
+# (LOAD DATA expects LF), even on Windows checkouts.
+database/** text eol=lf
+tests/database/** text eol=lf
